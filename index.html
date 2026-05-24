@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Epidemia Zero</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f172a,#111827,#1e293b);
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    background:#111827;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 0 25px rgba(0,255,170,0.3);
+    text-align:center;
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:10px;
+    color:#00ffaa;
+}
+
+.subtitulo{
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.info{
+    font-size:22px;
+    margin:15px 0;
+}
+
+.barra{
+    width:100%;
+    height:25px;
+    background:#334155;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+.progresso{
+    height:100%;
+    width:20%;
+    background:#ef4444;
+    transition:0.5s;
+}
+
+.botoes{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    margin-top:20px;
+}
+
+button{
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.vacina{
+    background:#10b981;
+    color:white;
+}
+
+.vacina:hover{
+    background:#059669;
+}
+
+.quarentena{
+    background:#f59e0b;
+    color:white;
+}
+
+.quarentena:hover{
+    background:#d97706;
+}
+
+.proximo{
+    background:#3b82f6;
+    color:white;
+}
+
+.proximo:hover{
+    background:#2563eb;
+}
+
+.mensagem{
+    margin-top:25px;
+    font-size:18px;
+    color:#e2e8f0;
+    min-height:50px;
+}
+
+.status{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.critico{
+    color:#ef4444;
+}
+
+.controlado{
+    color:#10b981;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🦠 Epidemia Zero</h1>
+    <p class="subtitulo">
+        Controle o surto antes que a cidade colapse.
+    </p>
+
+    <div class="card">
+
+        <div class="info">
+            📅 Dia: <span id="dia">1</span>
+        </div>
+
+        <div class="info">
+            😷 Infectados: <span id="infectados">20</span>
+        </div>
+
+        <div class="info">
+            ❤️ Vidas Salvas: <span id="salvos">0</span>
+        </div>
+
+        <div class="info">
+            🏥 Nível da Epidemia
+        </div>
+
+        <div class="barra">
+            <div class="progresso" id="barra"></div>
+        </div>
+
+    </div>
+
+    <div class="botoes">
+
+        <button class="vacina" onclick="vacinar()">
+            💉 Aplicar Vacinação
+        </button>
+
+        <button class="quarentena" onclick="quarentena()">
+            🚨 Aplicar Quarentena
+        </button>
+
+        <button class="proximo" onclick="proximoDia()">
+            ⏭️ Próximo Dia
+        </button>
+
+    </div>
+
+    <div class="mensagem" id="mensagem">
+        A cidade está sob alerta epidemiológico.
+    </div>
+
+    <div class="status" id="status"></div>
+
+</div>
+
+<script>
+
+let dia = 1;
+let infectados = 20;
+let salvos = 0;
+
+function atualizarTela(){
+
+    document.getElementById("dia").innerText = dia;
+    document.getElementById("infectados").innerText = infectados;
+    document.getElementById("salvos").innerText = salvos;
+
+    let porcentagem = infectados;
+
+    if(porcentagem > 100){
+        porcentagem = 100;
+    }
+
+    document.getElementById("barra").style.width = porcentagem + "%";
+
+    const status = document.getElementById("status");
+
+    if(infectados >= 70){
+        status.innerHTML = "☠️ Situação Crítica";
+        status.className = "status critico";
+    }
+    else if(infectados <= 20){
+        status.innerHTML = "✅ Epidemia Controlada";
+        status.className = "status controlado";
+    }
+    else{
+        status.innerHTML = "⚠️ Situação Moderada";
+        status.className = "status";
+    }
+
+    verificarFim();
+}
+
+function vacinar(){
+
+    infectados -= 10;
+    salvos += 10;
+
+    if(infectados < 0){
+        infectados = 0;
+    }
+
+    document.getElementById("mensagem").innerText =
+    "💉 Campanha de vacinação realizada com sucesso.";
+
+    atualizarTela();
+}
+
+function quarentena(){
+
+    infectados -= 6;
+    salvos += 4;
+
+    if(infectados < 0){
+        infectados = 0;
+    }
+
+    document.getElementById("mensagem").innerText =
+    "🚨 Quarentena aplicada nos bairros críticos.";
+
+    atualizarTela();
+}
+
+function proximoDia(){
+
+    dia++;
+
+    let aumento = Math.floor(Math.random() * 12) + 5;
+
+    infectados += aumento;
+
+    document.getElementById("mensagem").innerText =
+    "🦠 A doença continua se espalhando pela cidade.";
+
+    atualizarTela();
+}
+
+function verificarFim(){
+
+    if(infectados >= 100){
+
+        setTimeout(() => {
+            alert("☠️ GAME OVER!\nA epidemia saiu do controle.");
+            location.reload();
+        }, 300);
+
+    }
+
+    if(infectados <= 0){
+
+        setTimeout(() => {
+            alert("🏆 PARABÉNS!\nVocê controlou a epidemia.");
+            location.reload();
+        }, 300);
+
+    }
+}
+
+atualizarTela();
+
+</script>
+
+</body>
+</html>
